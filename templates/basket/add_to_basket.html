@@ -1,0 +1,16 @@
+{% extends 'products_app/base.html' %}
+
+{% block title %}Добавить {{ product.name }} в корзину{% endblock %}
+
+{% block content %}
+<h2>Добавить {{ product.name }} в корзину</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <a href="{% url 'cart:add_to_basket' product.id %}">Добавить в корзину</a>
+</form>
+
+<a href="{% url 'product_list' %}">Вернуться к продуктам</a>
+<a href="{% url 'basket_list' %}">Перейти в корзину</a>
+{% endblock %}
